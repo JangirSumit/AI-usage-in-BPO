@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AI-Powered BPO Solutions</title>
+  <title>AI-Powered BPO Solutions - Sarvexa.ai</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <style>
@@ -11,257 +11,456 @@
     html { scroll-behavior: smooth; }
     body {
       font-family: 'Inter', sans-serif;
-      background: #0a0a0f;
+      background: #07070d;
       color: #e2e8f0;
       overflow: hidden;
-      height: 100vh;
-      width: 100vw;
+      height: 100vh; width: 100vw;
     }
 
     /* ---- Animated BG ---- */
     .bg-grid {
       position: fixed; inset: 0;
       background-image:
-        linear-gradient(rgba(99, 102, 241, 0.06) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(99, 102, 241, 0.06) 1px, transparent 1px);
-      background-size: 60px 60px;
-      z-index: 0;
+        linear-gradient(rgba(251,146,60,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(251,146,60,0.04) 1px, transparent 1px);
+      background-size: 60px 60px; z-index: 0;
       animation: drift 20s linear infinite;
     }
     @keyframes drift { 0% { transform: translate(0,0); } 100% { transform: translate(60px,60px); } }
     .bg-glow {
       position: fixed; inset: 0;
-      background: radial-gradient(ellipse 80% 60% at 50% 40%, rgba(99,102,241,0.08) 0%, transparent 70%);
+      background: radial-gradient(ellipse 80% 60% at 50% 40%, rgba(14,165,233,0.07) 0%, transparent 70%);
       z-index: 0;
     }
-    .bg-orbs {
-      position: fixed; inset: 0; overflow: hidden; z-index: 0;
-    }
+    .bg-orbs { position: fixed; inset: 0; overflow: hidden; z-index: 0; }
     .orb {
-      position: absolute; border-radius: 50%; filter: blur(80px); opacity: 0.15;
+      position: absolute; border-radius: 50%; filter: blur(80px); opacity: 0.12;
       animation: orbFloat 20s ease-in-out infinite;
     }
-    .orb:nth-child(1) { width: 400px; height: 400px; background: #6366f1; top: -10%; left: -5%; }
-    .orb:nth-child(2) { width: 300px; height: 300px; background: #06b6d4; bottom: -5%; right: -5%; animation-delay: -7s; }
-    .orb:nth-child(3) { width: 250px; height: 250px; background: #a855f7; top: 50%; left: 50%; animation-delay: -14s; }
+    .orb:nth-child(1) { width: 400px; height: 400px; background: #0ea5e9; top: -10%; left: -5%; }
+    .orb:nth-child(2) { width: 300px; height: 300px; background: #10b981; bottom: -5%; right: -5%; animation-delay: -7s; }
+    .orb:nth-child(3) { width: 250px; height: 250px; background: #f59e0b; top: 50%; left: 50%; animation-delay: -14s; }
     @keyframes orbFloat {
-      0%, 100% { transform: translate(0,0) scale(1); }
+      0%,100% { transform: translate(0,0) scale(1); }
       33% { transform: translate(30px,-40px) scale(1.1); }
       66% { transform: translate(-20px,20px) scale(0.9); }
     }
 
     /* ---- Slide Container ---- */
-    .slides-wrapper {
-      position: relative; z-index: 1;
-      height: 100vh; width: 100vw;
-    }
+    .slides-wrapper { position: relative; z-index: 1; height: 100vh; width: 100vw; }
     .slide {
       position: absolute; inset: 0;
       display: flex; flex-direction: column; align-items: center; justify-content: center;
-      padding: 60px 80px;
-      opacity: 0; pointer-events: none; transition: opacity 0.6s ease, transform 0.6s ease;
+      padding: 40px 60px;
+      opacity: 0; pointer-events: none; transition: opacity 0.5s ease, transform 0.5s ease;
       transform: scale(0.96);
     }
     .slide.active { opacity: 1; pointer-events: auto; transform: scale(1); }
 
     /* ---- Card base ---- */
     .slide-card {
-      max-width: 1100px; width: 100%;
-      background: rgba(15,15,25,0.75);
+      max-width: 1200px; width: 100%;
+      background: rgba(10,14,23,0.85);
       backdrop-filter: blur(24px);
       -webkit-backdrop-filter: blur(24px);
-      border: 1px solid rgba(99,102,241,0.15);
-      border-radius: 28px;
-      padding: 56px 64px;
-      box-shadow: 0 0 80px rgba(99,102,241,0.06), 0 0 0 1px rgba(99,102,241,0.04) inset;
+      border: 1px solid rgba(14,165,233,0.10);
+      border-radius: 24px;
+      padding: 40px 48px;
+      box-shadow: 0 0 80px rgba(14,165,233,0.03), 0 0 0 1px rgba(14,165,233,0.03) inset;
       position: relative;
       overflow-y: auto;
-      max-height: 88vh;
+      max-height: 90vh;
     }
 
     /* ---- Progress ---- */
     .progress-bar {
       position: fixed; top: 0; left: 0; height: 3px;
-      background: linear-gradient(90deg, #6366f1, #06b6d4, #a855f7);
+      background: linear-gradient(90deg, #0ea5e9, #10b981, #f59e0b);
       z-index: 100; transition: width 0.4s ease;
       width: 0%;
-      box-shadow: 0 0 20px rgba(99,102,241,0.4);
+      box-shadow: 0 0 20px rgba(14,165,233,0.3);
     }
     .slide-counter {
-      position: fixed; bottom: 32px; right: 40px;
-      font-size: 14px; font-weight: 500; color: rgba(255,255,255,0.3); z-index: 100;
+      position: fixed; bottom: 28px; right: 36px;
+      font-size: 13px; font-weight: 500; color: rgba(255,255,255,0.20); z-index: 100;
       letter-spacing: 1px;
     }
     .nav-hint {
-      position: fixed; bottom: 32px; left: 40px;
-      display: flex; gap: 16px; align-items: center; z-index: 100;
-      font-size: 13px; color: rgba(255,255,255,0.2);
+      position: fixed; bottom: 28px; left: 36px;
+      display: flex; gap: 12px; align-items: center; z-index: 100;
+      font-size: 12px; color: rgba(255,255,255,0.15);
     }
     .nav-hint kbd {
-      background: rgba(99,102,241,0.12); border: 1px solid rgba(99,102,241,0.2);
-      border-radius: 6px; padding: 4px 10px;
-      font-family: 'JetBrains Mono', monospace; font-size: 11px; color: rgba(255,255,255,0.35);
+      background: rgba(14,165,233,0.08); border: 1px solid rgba(14,165,233,0.12);
+      border-radius: 5px; padding: 3px 8px;
+      font-family: 'JetBrains Mono', monospace; font-size: 10px; color: rgba(255,255,255,0.25);
     }
     .slide-dots {
-      position: fixed; bottom: 32px; left: 50%; transform: translateX(-50%);
-      display: flex; gap: 10px; z-index: 100;
+      position: fixed; bottom: 48px; left: 50%; transform: translateX(-50%);
+      display: flex; gap: 8px; z-index: 100;
     }
     .dot {
-      width: 8px; height: 8px; border-radius: 50%;
-      background: rgba(255,255,255,0.12); cursor: pointer; transition: all 0.3s;
+      width: 7px; height: 7px; border-radius: 50%;
+      background: rgba(255,255,255,0.08); cursor: pointer; transition: all 0.3s;
     }
-    .dot.active { background: #6366f1; box-shadow: 0 0 12px rgba(99,102,241,0.5); width: 28px; border-radius: 4px; }
+    .dot.active { background: #0ea5e9; box-shadow: 0 0 12px rgba(14,165,233,0.5); width: 24px; border-radius: 4px; }
+
+    /* ---- Footer ---- */
+    .footer-brand {
+      position: fixed; bottom: 28px; left: 50%; transform: translateX(-50%);
+      z-index: 100; font-size: 12px; font-weight: 500; letter-spacing: 1.5px;
+    }
+    .footer-brand a {
+      color: rgba(255,255,255,0.06); text-decoration: none;
+      transition: color 0.3s;
+    }
+    .footer-brand a:hover { color: rgba(14,165,233,0.4); }
 
     /* ---- Typography ---- */
     .badge {
       display: inline-block;
-      font-size: 12px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase;
-      color: #6366f1; background: rgba(99,102,241,0.1);
-      border: 1px solid rgba(99,102,241,0.2);
-      border-radius: 100px; padding: 6px 16px; margin-bottom: 20px;
+      font-size: 11px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase;
+      color: #38bdf8; background: rgba(14,165,233,0.07);
+      border: 1px solid rgba(14,165,233,0.13);
+      border-radius: 100px; padding: 5px 14px; margin-bottom: 16px;
     }
     h1 {
-      font-size: 52px; font-weight: 800; line-height: 1.15; letter-spacing: -1.5px;
-      background: linear-gradient(135deg, #fff 30%, #a5b4fc);
+      font-size: 48px; font-weight: 800; line-height: 1.15; letter-spacing: -1.5px;
+      background: linear-gradient(135deg, #fff 30%, #7dd3fc);
       -webkit-background-clip: text; -webkit-text-fill-color: transparent;
       background-clip: text;
     }
     h2 {
-      font-size: 36px; font-weight: 700; line-height: 1.2; letter-spacing: -0.5px;
-      background: linear-gradient(135deg, #fff 30%, #a5b4fc);
+      font-size: 30px; font-weight: 700; line-height: 1.2; letter-spacing: -0.5px;
+      background: linear-gradient(135deg, #fff 30%, #7dd3fc);
       -webkit-background-clip: text; -webkit-text-fill-color: transparent;
       background-clip: text;
-      margin-bottom: 12px;
+      margin-bottom: 8px;
     }
-    h2 .highlight { background: linear-gradient(135deg, #6366f1, #06b6d4); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
-    .subtitle {
-      font-size: 18px; color: #94a3b8; line-height: 1.6; max-width: 700px;
-      margin-top: 16px;
-    }
+    h2 .highlight { background: linear-gradient(135deg, #0ea5e9, #10b981); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .subtitle { font-size: 15px; color: #94a3b8; line-height: 1.5; margin-top: 8px; }
     .subtitle-center { text-align: center; margin-left: auto; margin-right: auto; }
 
     /* ---- Grid / Cards ---- */
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 32px; }
-    .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; margin-top: 32px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
     .feature-card {
-      background: rgba(255,255,255,0.03);
-      border: 1px solid rgba(99,102,241,0.1);
-      border-radius: 16px; padding: 28px;
+      background: rgba(255,255,255,0.015);
+      border: 1px solid rgba(245,158,11,0.06);
+      border-radius: 14px; padding: 24px;
       transition: all 0.3s;
     }
-    .feature-card:hover { border-color: rgba(99,102,241,0.3); transform: translateY(-2px); background: rgba(99,102,241,0.03); }
+    .feature-card:hover { border-color: rgba(245,158,11,0.18); transform: translateY(-1px); background: rgba(245,158,11,0.02); }
     .feature-card .icon {
-      width: 44px; height: 44px; border-radius: 12px;
-      background: rgba(99,102,241,0.1); border: 1px solid rgba(99,102,241,0.15);
+      width: 40px; height: 40px; border-radius: 10px;
+      background: rgba(14,165,233,0.07); border: 1px solid rgba(14,165,233,0.10);
       display: flex; align-items: center; justify-content: center;
-      font-size: 22px; margin-bottom: 16px;
+      font-size: 20px; margin-bottom: 12px;
     }
-    .feature-card h3 { font-size: 18px; font-weight: 600; margin-bottom: 8px; color: #f1f5f9; }
-    .feature-card p { font-size: 14px; line-height: 1.7; color: #94a3b8; }
+    .feature-card h3 { font-size: 16px; font-weight: 600; margin-bottom: 6px; color: #f1f5f9; }
+    .feature-card p { font-size: 13px; line-height: 1.6; color: #94a3b8; }
     .feature-card .tag {
-      display: inline-block; font-size: 11px; font-weight: 500; letter-spacing: 0.5px;
-      background: rgba(6,182,212,0.1); color: #22d3ee;
-      border-radius: 4px; padding: 3px 8px; margin-top: 12px;
+      display: inline-block; font-size: 10px; font-weight: 500; letter-spacing: 0.5px;
+      background: rgba(16,185,129,0.08); color: #34d399;
+      border-radius: 4px; padding: 2px 7px; margin-top: 8px;
+    }
+    .mt-16 { margin-top: 16px; }
+    .mt-20 { margin-top: 20px; }
+    .mt-24 { margin-top: 24px; }
+    .mt-28 { margin-top: 28px; }
+    .mb-12 { margin-bottom: 12px; }
+
+    /* ---- CHAT UI ---- */
+    .chat-window {
+      background: rgba(0,0,0,0.25);
+      border: 1px solid rgba(14,165,233,0.06);
+      border-radius: 14px;
+      padding: 16px;
+      height: 280px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      overflow-y: auto;
+      position: relative;
+    }
+    .chat-window::-webkit-scrollbar { width: 3px; }
+    .chat-window::-webkit-scrollbar-thumb { background: rgba(14,165,233,0.2); border-radius: 2px; }
+    .chat-msg {
+      display: flex; gap: 8px; align-items: flex-start;
+      max-width: 85%;
+      animation: msgIn 0.4s ease forwards;
+      opacity: 0;
+    }
+    .chat-msg.right { flex-direction: row-reverse; align-self: flex-end; }
+    .chat-msg .avatar {
+      width: 28px; height: 28px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 11px; font-weight: 600; flex-shrink: 0;
+      border: 1px solid rgba(14,165,233,0.12);
+    }
+    .chat-msg .avatar.agent { background: rgba(14,165,233,0.12); color: #7dd3fc; }
+    .chat-msg .avatar.ai { background: rgba(245,158,11,0.12); color: #fbbf24; }
+    .chat-msg .avatar.cust { background: rgba(251,146,60,0.10); color: #fb923c; }
+    .chat-msg .avatar.support { background: rgba(16,185,129,0.12); color: #34d399; }
+    .chat-msg .bubble {
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 13px; line-height: 1.5;
+      border: 1px solid rgba(14,165,233,0.05);
+    }
+    .chat-msg.left .bubble {
+      background: rgba(14,165,233,0.05);
+      border-bottom-left-radius: 4px;
+      color: #cbd5e1;
+    }
+    .chat-msg.right .bubble {
+      background: rgba(14,165,233,0.10);
+      border-bottom-right-radius: 4px;
+      color: #e2e8f0;
+    }
+    .chat-msg .bubble .time {
+      display: block; font-size: 10px; color: rgba(255,255,255,0.15);
+      margin-top: 4px;
+    }
+    @keyframes msgIn {
+      0% { opacity: 0; transform: translateY(8px) scale(0.97); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .chat-msg:nth-child(1) { animation-delay: 0.2s; }
+    .chat-msg:nth-child(2) { animation-delay: 0.8s; }
+    .chat-msg:nth-child(3) { animation-delay: 1.4s; }
+    .chat-msg:nth-child(4) { animation-delay: 2.0s; }
+    .chat-msg:nth-child(5) { animation-delay: 2.6s; }
+    .chat-msg:nth-child(6) { animation-delay: 3.2s; }
+    .chat-msg:nth-child(7) { animation-delay: 3.8s; }
+    .chat-msg:nth-child(8) { animation-delay: 4.4s; }
+    .chat-window .typing {
+      display: flex; gap: 4px; align-items: center; padding: 8px 14px;
+      background: rgba(14,165,233,0.03); border-radius: 12px;
+      align-self: flex-start; max-width: 70px;
+      animation: msgIn 0.4s ease 0.5s forwards; opacity: 0;
+    }
+    .chat-window .typing span {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: rgba(255,255,255,0.12);
+      animation: typingDot 1.2s ease-in-out infinite;
+    }
+    .chat-window .typing span:nth-child(2) { animation-delay: 0.2s; }
+    .chat-window .typing span:nth-child(3) { animation-delay: 0.4s; }
+    @keyframes typingDot {
+      0%, 100% { opacity: 0.12; }
+      50% { opacity: 0.5; }
+    }
+    .chat-header {
+      font-size: 11px; font-weight: 600; color: rgba(255,255,255,0.18);
+      text-transform: uppercase; letter-spacing: 1px;
+      margin-bottom: 8px; display: flex; align-items: center; gap: 8px;
+    }
+    .chat-header .status {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: #10b981; animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%,100% { opacity: 1; }
+      50% { opacity: 0.3; }
     }
 
-    /* ---- Flow diagram ---- */
-    .flow {
-      display: flex; align-items: center; justify-content: center; gap: 12px;
-      margin-top: 36px; flex-wrap: wrap;
+    /* ---- Animated Flow ---- */
+    .flow-row {
+      display: flex; align-items: center; justify-content: center;
+      gap: 6px; flex-wrap: wrap;
     }
-    .flow-box {
-      padding: 16px 24px; border-radius: 14px;
-      background: rgba(99,102,241,0.08); border: 1px solid rgba(99,102,241,0.15);
-      font-size: 14px; font-weight: 500; text-align: center; min-width: 120px;
-      color: #c7d2fe;
+    .flow-node {
+      padding: 10px 18px; border-radius: 10px;
+      font-size: 12px; font-weight: 500; text-align: center;
+      border: 1px solid rgba(14,165,233,0.10);
+      background: rgba(14,165,233,0.05);
+      color: #7dd3fc;
+      position: relative;
+      min-width: 80px;
     }
-    .flow-box.highlight { background: rgba(99,102,241,0.18); border-color: rgba(99,102,241,0.3); }
-    .flow-box.orange { background: rgba(251,146,60,0.12); border-color: rgba(251,146,60,0.2); color: #fdba74; }
-    .flow-box.green { background: rgba(52,211,153,0.1); border-color: rgba(52,211,153,0.18); color: #6ee7b7; }
-    .flow-box.cyan { background: rgba(6,182,212,0.1); border-color: rgba(6,182,212,0.18); color: #67e8f9; }
-    .flow-box.purple { background: rgba(168,85,247,0.1); border-color: rgba(168,85,247,0.18); color: #c084fc; }
-    .flow-arrow { font-size: 20px; color: rgba(255,255,255,0.2); }
+    .flow-node.primary { background: rgba(14,165,233,0.12); border-color: rgba(14,165,233,0.20); color: #7dd3fc; }
+    .flow-node.green { background: rgba(16,185,129,0.07); border-color: rgba(16,185,129,0.12); color: #34d399; }
+    .flow-node.orange { background: rgba(245,158,11,0.07); border-color: rgba(245,158,11,0.12); color: #fbbf24; }
+    .flow-node.cyan { background: rgba(6,182,212,0.07); border-color: rgba(6,182,212,0.12); color: #22d3ee; }
+    .flow-node.purple { background: rgba(168,85,247,0.07); border-color: rgba(168,85,247,0.12); color: #c084fc; }
+    .flow-node.glow::after {
+      content: ''; position: absolute; inset: -2px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #0ea5e9, #10b981, #f59e0b);
+      opacity: 0; z-index: -1;
+      animation: glowPulse 3s ease-in-out infinite;
+    }
+    .flow-node.glow { border-color: transparent; background: rgba(14,165,233,0.15); }
+    @keyframes glowPulse {
+      0%,100% { opacity: 0.10; }
+      50% { opacity: 0.35; }
+    }
+    .flow-arr {
+      font-size: 16px; color: rgba(255,255,255,0.08);
+      animation: arrPulse 1.8s ease-in-out infinite;
+    }
+    .flow-arr.d1 { animation-delay: 0s; }
+    .flow-arr.d2 { animation-delay: 0.3s; }
+    .flow-arr.d3 { animation-delay: 0.6s; }
+    .flow-arr.d4 { animation-delay: 0.9s; }
+    @keyframes arrPulse {
+      0%,100% { opacity: 0.08; transform: translateX(0); }
+      50% { opacity: 0.35; transform: translateX(3px); }
+    }
+    .flow-label {
+      font-size: 10px; font-weight: 600; text-transform: uppercase;
+      letter-spacing: 1.5px; color: rgba(255,255,255,0.10);
+      text-align: center; width: 100%; margin-bottom: 4px;
+    }
 
-    /* ---- Title slide extra ---- */
-    .title-slide { text-align: center; }
-    .title-slide h1 { font-size: 60px; }
-    .title-slide .subtitle { font-size: 20px; }
-    .logo-badge {
-      display: inline-flex; align-items: center; gap: 10px;
-      background: rgba(99,102,241,0.08); border: 1px solid rgba(99,102,241,0.15);
-      border-radius: 100px; padding: 8px 20px; margin-bottom: 32px;
-      font-size: 13px; color: #a5b4fc;
+    /* ---- Document processing visual ---- */
+    .doc-pipeline {
+      display: flex; align-items: center; justify-content: center;
+      gap: 8px; flex-wrap: wrap; margin-top: 8px;
     }
-    .logo-badge svg { width: 20px; height: 20px; }
+    .doc-step {
+      text-align: center; padding: 12px 16px;
+      border-radius: 10px;
+      border: 1px solid rgba(245,158,11,0.07);
+      background: rgba(0,0,0,0.18);
+      min-width: 70px;
+      font-size: 12px;
+      position: relative;
+    }
+    .doc-step .icon { font-size: 24px; margin-bottom: 4px; }
+    .doc-step .label { font-size: 11px; color: #94a3b8; }
+    .doc-step.pulse { animation: stepPulse 2.5s ease-in-out infinite; }
+    .doc-step.pulse:nth-child(3) { animation-delay: 0.6s; }
+    .doc-step.pulse:nth-child(5) { animation-delay: 1.2s; }
+    .doc-step.pulse:nth-child(7) { animation-delay: 1.8s; }
+    @keyframes stepPulse {
+      0%,100% { border-color: rgba(245,158,11,0.07); background: rgba(0,0,0,0.18); }
+      50% { border-color: rgba(14,165,233,0.25); background: rgba(14,165,233,0.05); }
+    }
+    .doc-arrow {
+      color: rgba(255,255,255,0.06); font-size: 18px;
+    }
+
+    /* ---- Dashboard / Sentiment ---- */
+    .dash-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+    .dash-card {
+      background: rgba(0,0,0,0.18);
+      border: 1px solid rgba(245,158,11,0.06);
+      border-radius: 12px; padding: 16px; text-align: center;
+    }
+    .dash-card .label {
+      font-size: 10px; font-weight: 600; text-transform: uppercase;
+      letter-spacing: 1px; color: rgba(255,255,255,0.18);
+    }
+    .dash-card .value {
+      font-size: 26px; font-weight: 700; margin-top: 4px;
+    }
+    .dash-card .value.good { color: #34d399; }
+    .dash-card .value.mid { color: #fbbf24; }
+    .dash-card .value .dim { font-size: 16px; color: rgba(255,255,255,0.12); }
+
+    /* Meter */
+    .meter {
+      width: 100%; height: 6px;
+      background: rgba(255,255,255,0.03);
+      border-radius: 3px; margin-top: 8px; overflow: hidden;
+    }
+    .meter .fill {
+      height: 100%; border-radius: 3px;
+      transition: width 0.3s;
+    }
+    .meter .fill.green { background: linear-gradient(90deg, #059669, #34d399); }
+    .meter .fill.yellow { background: linear-gradient(90deg, #d97706, #fbbf24); }
+    .meter .fill.sky { background: linear-gradient(90deg, #0284c7, #38bdf8); }
+
+    .live-dot {
+      display: inline-block; width: 5px; height: 5px;
+      border-radius: 50%; background: #10b981; margin-right: 5px;
+      animation: pulse 1.5s infinite;
+    }
 
     /* ---- Architecture ---- */
     .arch-row {
-      display: flex; align-items: center; justify-content: center; gap: 12px;
-      margin-top: 12px; flex-wrap: wrap;
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+      margin-top: 10px; flex-wrap: wrap;
     }
     .arch-row .label {
-      font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 1.5px;
-      color: rgba(255,255,255,0.2); text-align: center; width: 100%; margin-bottom: 4px;
+      font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 1.5px;
+      color: rgba(255,255,255,0.12); text-align: center; width: 100%; margin-bottom: 2px;
     }
     .arch-box {
-      padding: 12px 20px; border-radius: 10px;
-      font-size: 12px; font-weight: 500; text-align: center;
-      border: 1px solid rgba(99,102,241,0.15);
-      background: rgba(99,102,241,0.06);
+      padding: 10px 18px; border-radius: 8px;
+      font-size: 11px; font-weight: 500; text-align: center;
+      border: 1px solid rgba(14,165,233,0.08);
+      background: rgba(14,165,233,0.03);
+      color: #94a3b8;
     }
-    .arch-box.ai { background: rgba(168,85,247,0.1); border-color: rgba(168,85,247,0.2); }
-    .arch-box.data { background: rgba(6,182,212,0.08); border-color: rgba(6,182,212,0.18); }
-    .arch-box.emp { background: rgba(52,211,153,0.08); border-color: rgba(52,211,153,0.18); }
-    .arch-box.cust { background: rgba(251,146,60,0.08); border-color: rgba(251,146,60,0.18); }
+    .arch-box.ai { background: rgba(245,158,11,0.06); border-color: rgba(245,158,11,0.12); color: #fbbf24; }
+    .arch-box.data { background: rgba(16,185,129,0.05); border-color: rgba(16,185,129,0.10); color: #34d399; }
+    .arch-box.emp { background: rgba(14,165,233,0.05); border-color: rgba(14,165,233,0.10); color: #7dd3fc; }
+    .arch-box.cust { background: rgba(251,146,60,0.05); border-color: rgba(251,146,60,0.10); color: #fb923c; }
 
-    /* ---- Numbers / Stats ---- */
-    .stat-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; margin-top: 32px; }
+    /* ---- Stat ---- */
+    .stat-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; }
     .stat {
-      text-align: center; padding: 24px;
-      background: rgba(255,255,255,0.02); border-radius: 16px;
-      border: 1px solid rgba(99,102,241,0.08);
+      text-align: center; padding: 20px;
+      background: rgba(255,255,255,0.012); border-radius: 14px;
+      border: 1px solid rgba(14,165,233,0.05);
     }
     .stat .num {
-      font-size: 40px; font-weight: 800;
-      background: linear-gradient(135deg, #6366f1, #06b6d4);
+      font-size: 34px; font-weight: 800;
+      background: linear-gradient(135deg, #0ea5e9, #10b981);
       -webkit-background-clip: text; -webkit-text-fill-color: transparent;
       background-clip: text;
     }
-    .stat .desc { font-size: 14px; color: #94a3b8; margin-top: 6px; }
+    .stat .desc { font-size: 13px; color: #94a3b8; margin-top: 4px; }
+
+    /* ---- Title ---- */
+    .title-slide { text-align: center; }
+    .title-slide h1 { font-size: 54px; }
+    .title-slide .subtitle { font-size: 18px; }
+    .logo-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(14,165,233,0.05); border: 1px solid rgba(14,165,233,0.10);
+      border-radius: 100px; padding: 6px 18px; margin-bottom: 28px;
+      font-size: 12px; color: #7dd3fc;
+    }
+    .logo-badge svg { width: 18px; height: 18px; }
 
     /* ---- Thank you ---- */
-    .thank-you h1 { font-size: 56px; }
-    .contact-row { display: flex; gap: 32px; justify-content: center; margin-top: 32px; flex-wrap: wrap; }
-    .contact-item { display: flex; align-items: center; gap: 10px; color: #94a3b8; font-size: 15px; }
+    .contact-row { display: flex; gap: 28px; justify-content: center; margin-top: 28px; flex-wrap: wrap; }
+    .contact-item { display: flex; align-items: center; gap: 8px; color: #94a3b8; font-size: 14px; }
 
     /* ---- Scrollbar ---- */
-    .slide-card::-webkit-scrollbar { width: 4px; }
-    .slide-card::-webkit-scrollbar-track { background: transparent; }
-    .slide-card::-webkit-scrollbar-thumb { background: rgba(99,102,241,0.3); border-radius: 2px; }
+    .slide-card::-webkit-scrollbar { width: 3px; }
+    .slide-card::-webkit-scrollbar-thumb { background: rgba(14,165,233,0.2); border-radius: 2px; }
 
     /* ---- Responsive ---- */
     @media (max-width: 900px) {
-      .slide { padding: 24px 20px; }
-      .slide-card { padding: 32px 24px; }
-      .grid-2, .grid-3 { grid-template-columns: 1fr; }
-      h1 { font-size: 32px; }
-      .title-slide h1 { font-size: 36px; }
-      h2 { font-size: 26px; }
-      .flow { gap: 8px; }
-      .flow-box { padding: 12px 16px; font-size: 12px; min-width: 80px; }
-      .stat-grid { grid-template-columns: 1fr; }
+      .slide { padding: 20px 16px; }
+      .slide-card { padding: 24px 18px; border-radius: 16px; }
+      .grid-2, .grid-3, .dash-grid { grid-template-columns: 1fr; }
+      h1 { font-size: 28px; }
+      .title-slide h1 { font-size: 32px; }
+      h2 { font-size: 22px; }
+      .chat-window { height: 200px; }
       .slide-dots { display: none; }
       .nav-hint { display: none; }
-      .arch-row { gap: 8px; }
+      .stat-grid { grid-template-columns: 1fr; }
+      .flow-node { padding: 8px 12px; font-size: 11px; min-width: 60px; }
+      .doc-step { padding: 8px 10px; }
+      .doc-step .icon { font-size: 18px; }
     }
-
-    /* keyboard shortcut */
-    .slide-number { font-size: 16px; }
   </style>
 </head>
 <body>
 
 <div class="progress-bar" id="progressBar"></div>
+
+<div class="footer-brand">
+  <a href="https://sarvexaai.com/" target="_blank" rel="noopener">Sarvexa.ai</a>
+</div>
 
 <div class="bg-grid"></div>
 <div class="bg-glow"></div>
@@ -273,37 +472,37 @@
 
 <div class="slides-wrapper" id="slidesWrapper">
 
-  <!-- SLIDE 1: Title -->
+  <!-- ===== SLIDE 1: Title ===== -->
   <div class="slide active" data-index="0">
-    <div class="slide-card title-slide" style="text-align:center;">
+    <div class="slide-card title-slide">
       <div class="logo-badge">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a10 10 0 0 1 10 10c0 2.4-.8 4.6-2.2 6.4l1.4 1.4A12 12 0 0 0 12 0z"/><path d="M12 22a10 10 0 0 1-10-10c0-2.4.8-4.6 2.2-6.4L2.8 4.2A12 12 0 0 0 12 24z"/><circle cx="12" cy="12" r="3"/></svg>
-        AI Solutions
+        Sarvexa.ai
       </div>
       <h1>AI-Powered BPO<br>Transformation</h1>
       <p class="subtitle subtitle-center">
         Revolutionizing Business Process Outsourcing with Intelligent Automation,<br>
         Conversational AI &amp; Retrieval-Augmented Generation
       </p>
-      <div style="margin-top:40px; display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
-        <span style="font-size:13px; color:#6366f1; background:rgba(99,102,241,0.08); border:1px solid rgba(99,102,241,0.15); border-radius:100px; padding:6px 16px;">Chatbots</span>
-        <span style="font-size:13px; color:#06b6d4; background:rgba(6,182,212,0.08); border:1px solid rgba(6,182,212,0.15); border-radius:100px; padding:6px 16px;">RAG</span>
-        <span style="font-size:13px; color:#a855f7; background:rgba(168,85,247,0.08); border:1px solid rgba(168,85,247,0.15); border-radius:100px; padding:6px 16px;">LLMs</span>
-        <span style="font-size:13px; color:#22d3ee; background:rgba(6,182,212,0.08); border:1px solid rgba(6,182,212,0.15); border-radius:100px; padding:6px 16px;">Automation</span>
+      <div style="margin-top:32px; display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+        <span style="font-size:12px; color:#38bdf8; background:rgba(14,165,233,0.05); border:1px solid rgba(14,165,233,0.10); border-radius:100px; padding:5px 14px;">Chatbots</span>
+        <span style="font-size:12px; color:#34d399; background:rgba(16,185,129,0.05); border:1px solid rgba(16,185,129,0.10); border-radius:100px; padding:5px 14px;">RAG</span>
+        <span style="font-size:12px; color:#fbbf24; background:rgba(245,158,11,0.05); border:1px solid rgba(245,158,11,0.10); border-radius:100px; padding:5px 14px;">LLMs</span>
+        <span style="font-size:12px; color:#22d3ee; background:rgba(6,182,212,0.05); border:1px solid rgba(6,182,212,0.10); border-radius:100px; padding:5px 14px;">Automation</span>
       </div>
-      <div style="margin-top:48px;">
-        <p style="font-size:13px; color:rgba(255,255,255,0.25); letter-spacing:2px; text-transform:uppercase;">&#8595; Press <span style="font-family:'JetBrains Mono',monospace; background:rgba(99,102,241,0.1); padding:2px 8px; border-radius:4px;">Space</span> or <span style="font-family:'JetBrains Mono',monospace; background:rgba(99,102,241,0.1); padding:2px 8px; border-radius:4px;">&#8594;</span> to navigate</p>
+      <div style="margin-top:40px;">
+        <p style="font-size:12px; color:rgba(255,255,255,0.15); letter-spacing:2px; text-transform:uppercase;">Press <span style="font-family:'JetBrains Mono',monospace; background:rgba(14,165,233,0.07); padding:2px 6px; border-radius:4px;">Space</span> or <span style="font-family:'JetBrains Mono',monospace; background:rgba(14,165,233,0.07); padding:2px 6px; border-radius:4px;">&#8594;</span> to navigate</p>
       </div>
     </div>
   </div>
 
-  <!-- SLIDE 2: Agenda -->
+  <!-- ===== SLIDE 2: Agenda ===== -->
   <div class="slide" data-index="1">
     <div class="slide-card">
       <span class="badge">Overview</span>
       <h2>What We'll Explore</h2>
-      <p class="subtitle">5 AI-powered use cases that transform BPO operations</p>
-      <div class="grid-2" style="margin-top:36px;">
+      <p class="subtitle">4 AI-powered use cases that transform BPO operations</p>
+      <div class="grid-2 mt-24">
         <div class="feature-card">
           <div class="icon">&#129302;</div>
           <h3>01 &mdash; Internal AI Assistant</h3>
@@ -321,67 +520,86 @@
         </div>
         <div class="feature-card">
           <div class="icon">&#128200;</div>
-          <h3>04 &mdash; Predictive Analytics &amp; QA</h3>
+          <h3>04 &mdash; Predictive QA &amp; Sentiment</h3>
           <p>Real-time sentiment analysis, quality assurance &amp; predictive insights for continuous improvement.</p>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- SLIDE 3: Use Case 1 -->
+  <!-- ===== SLIDE 3: Use Case 1 - Internal AI Assistant ===== -->
   <div class="slide" data-index="2">
     <div class="slide-card">
       <span class="badge">Use Case 01</span>
       <h2>Internal AI Assistant <span class="highlight">for BPO Agents</span></h2>
       <p class="subtitle">Empower every agent with an AI co-pilot that knows everything</p>
 
-      <div class="grid-2" style="margin-top:28px;">
+      <div class="grid-2 mt-20">
+        <!-- Chat -->
         <div>
-          <h3 style="font-size:16px; font-weight:600; margin-bottom:12px; color:#f1f5f9;">&#9889; How It Works</h3>
-          <ul style="list-style:none; display:flex; flex-direction:column; gap:12px;">
-            <li style="display:flex; gap:12px; align-items:start;">
-              <span style="background:rgba(99,102,241,0.1); color:#6366f1; border-radius:50%; min-width:24px; height:24px; display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:700;">1</span>
-              <span style="font-size:14px; color:#cbd5e1;">Agent receives a client query &amp; asks the AI chatbot</span>
-            </li>
-            <li style="display:flex; gap:12px; align-items:start;">
-              <span style="background:rgba(6,182,212,0.1); color:#06b6d4; border-radius:50%; min-width:24px; height:24px; display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:700;">2</span>
-              <span style="font-size:14px; color:#cbd5e1;">RAG engine searches company knowledge base, SOPs &amp; historical tickets</span>
-            </li>
-            <li style="display:flex; gap:12px; align-items:start;">
-              <span style="background:rgba(168,85,247,0.1); color:#a855f7; border-radius:50%; min-width:24px; height:24px; display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:700;">3</span>
-              <span style="font-size:14px; color:#cbd5e1;">LLM generates a precise, context-aware response in seconds</span>
-            </li>
-            <li style="display:flex; gap:12px; align-items:start;">
-              <span style="background:rgba(52,211,153,0.1); color:#34d399; border-radius:50%; min-width:24px; height:24px; display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:700;">4</span>
-              <span style="font-size:14px; color:#cbd5e1;">Agent reviews, personalizes &amp; sends to the client</span>
-            </li>
-          </ul>
-          <div style="margin-top:16px; display:flex; gap:8px; flex-wrap:wrap;">
-            <span class="tag" style="background:rgba(99,102,241,0.1); color:#a5b4fc;">&#128218; Knowledge Base</span>
-            <span class="tag" style="background:rgba(6,182,212,0.1); color:#67e8f9;">&#128270; Semantic Search</span>
-            <span class="tag" style="background:rgba(168,85,247,0.1); color:#c084fc;">&#129302; RAG Pipeline</span>
+          <div class="chat-header"><span class="status"></span> Agent Chat with AI Assistant</div>
+          <div class="chat-window">
+            <div class="chat-msg left">
+              <div class="avatar ai">AI</div>
+              <div class="bubble">Hi Sarah! I'm your AI assistant. How can I help you today?<span class="time">10:02 AM</span></div>
+            </div>
+            <div class="chat-msg right">
+              <div class="avatar agent">S</div>
+              <div class="bubble">A client is asking about refund policy for a delayed order. Can you help?<span class="time">10:03 AM</span></div>
+            </div>
+            <div class="chat-msg left">
+              <div class="avatar ai">AI</div>
+              <div class="bubble">Sure! According to our SOP v3.2, if delivery is delayed by &gt;5 days, customer is eligible for full refund or 20% discount coupon. Let me pull the exact policy...<span class="time">10:03 AM</span></div>
+            </div>
+            <div class="typing"><span></span><span></span><span></span></div>
+            <div class="chat-msg left">
+              <div class="avatar ai">AI</div>
+              <div class="bubble">Found it! Policy REF-42: Orders delayed by 5+ business days qualify for full refund within 30 days. Do you want me to draft a response?<span class="time">10:04 AM</span></div>
+            </div>
+            <div class="chat-msg right">
+              <div class="avatar agent">S</div>
+              <div class="bubble">Yes please, draft it and I'll review before sending.<span class="time">10:04 AM</span></div>
+            </div>
+            <div class="chat-msg left">
+              <div class="avatar ai">AI</div>
+              <div class="bubble">&#128203; Draft ready: "Dear Customer, We sincerely apologize for the delay. As per our policy, you are eligible for a full refund or a 20% discount on next order. Please let us know your preference."<span class="time">10:05 AM</span></div>
+            </div>
           </div>
         </div>
+        <!-- Flow -->
         <div>
-          <div style="background:rgba(0,0,0,0.2); border:1px solid rgba(99,102,241,0.1); border-radius:16px; padding:24px;">
-            <p style="font-size:12px; font-weight:600; color:rgba(255,255,255,0.3); text-transform:uppercase; letter-spacing:1.5px; margin-bottom:16px;">Flow Diagram</p>
-            <div class="flow">
-              <div class="flow-box">Client Query</div>
-              <span class="flow-arrow">&#8594;</span>
-              <div class="flow-box highlight">AI Chatbot</div>
-              <span class="flow-arrow">&#8594;</span>
-              <div class="flow-box cyan">RAG Engine</div>
-              <span class="flow-arrow">&#8594;</span>
-              <div class="flow-box green">Response</div>
+          <div class="chat-header">&#9889; RAG Knowledge Retrieval Flow</div>
+          <div style="background:rgba(0,0,0,0.12); border:1px solid rgba(14,165,233,0.05); border-radius:14px; padding:20px; height:280px; display:flex; flex-direction:column; justify-content:center;">
+            <div class="flow-row">
+              <div class="flow-node primary glow">Agent Query</div>
+              <span class="flow-arr d1">&#8594;</span>
+              <div class="flow-node cyan">Vector Search</div>
+              <span class="flow-arr d2">&#8594;</span>
+              <div class="flow-node purple">Knowledge Base</div>
             </div>
-            <div style="margin-top:24px; border-top:1px solid rgba(99,102,241,0.08); padding-top:20px;">
-              <div class="stat" style="padding:12px; border:none; background:transparent; display:inline-block; width:auto;">
-                <div class="num" style="font-size:28px;">~60%</div>
-                <div class="desc" style="font-size:12px;">Faster Resolution</div>
-              </div>
-              <div class="stat" style="padding:12px; border:none; background:transparent; display:inline-block; width:auto; margin-left:20px;">
-                <div class="num" style="font-size:28px;">~40%</div>
-                <div class="desc" style="font-size:12px;">Reduced Training Time</div>
+            <div style="display:flex; justify-content:center; gap:6px; margin:10px 0;">
+              <span style="font-size:10px; background:rgba(255,255,255,0.02); border:1px solid rgba(255,255,255,0.04); border-radius:4px; padding:3px 8px; color:rgba(255,255,255,0.18);">SOPs</span>
+              <span style="font-size:10px; background:rgba(255,255,255,0.02); border:1px solid rgba(255,255,255,0.04); border-radius:4px; padding:3px 8px; color:rgba(255,255,255,0.18);">Past Tickets</span>
+              <span style="font-size:10px; background:rgba(255,255,255,0.02); border:1px solid rgba(255,255,255,0.04); border-radius:4px; padding:3px 8px; color:rgba(255,255,255,0.18);">Product Docs</span>
+            </div>
+            <div class="flow-row">
+              <div class="flow-node purple">RAG Context</div>
+              <span class="flow-arr d3">&#8594;</span>
+              <div class="flow-node primary glow">LLM</div>
+              <span class="flow-arr d4">&#8594;</span>
+              <div class="flow-node green">Draft Response</div>
+            </div>
+            <div class="mt-16" style="text-align:center;">
+              <div style="display:inline-flex; gap:8px;">
+                <div style="text-align:center;">
+                  <div style="font-size:20px; font-weight:700; color:#34d399;">~60%</div>
+                  <div style="font-size:10px; color:rgba(255,255,255,0.20);">Faster Resolution</div>
+                </div>
+                <div style="width:1px; background:rgba(255,255,255,0.04); margin:0 12px;"></div>
+                <div style="text-align:center;">
+                  <div style="font-size:20px; font-weight:700; color:#22d3ee;">~40%</div>
+                  <div style="font-size:10px; color:rgba(255,255,255,0.20);">Less Training Time</div>
+                </div>
               </div>
             </div>
           </div>
@@ -390,125 +608,219 @@
     </div>
   </div>
 
-  <!-- SLIDE 4: Use Case 2 -->
+  <!-- ===== SLIDE 4: Use Case 2 - Customer-Facing Chatbot ===== -->
   <div class="slide" data-index="3">
     <div class="slide-card">
       <span class="badge">Use Case 02</span>
       <h2>Customer-Facing <span class="highlight">AI Chatbot</span></h2>
       <p class="subtitle">24/7 intelligent self-service with seamless human escalation</p>
 
-      <div class="flow" style="margin-top:28px;">
-        <div class="flow-box orange">Customer Message</div>
-        <span class="flow-arrow">&#8594;</span>
-        <div class="flow-box highlight">AI Chatbot</div>
-        <span class="flow-arrow">&#8595;</span>
-        <div style="display:flex; gap:12px; align-items:center;">
-          <div class="flow-box green">Resolved &#10003;</div>
-          <span class="flow-arrow">&#8596;</span>
-          <div class="flow-box purple" style="border-color:rgba(251,146,60,0.3); background:rgba(251,146,60,0.08); color:#fdba74;">Escalate to Agent</div>
+      <div class="grid-2 mt-20">
+        <!-- Customer Chat -->
+        <div>
+          <div class="chat-header"><span class="status" style="background:#10b981;"></span> Customer Conversation</div>
+          <div class="chat-window">
+            <div class="chat-msg left">
+              <div class="avatar cust">C</div>
+              <div class="bubble">Hi, I ordered a laptop on Monday and it still hasn't shipped. What's going on?<span class="time">2:15 PM</span></div>
+            </div>
+            <div class="chat-msg right">
+              <div class="avatar ai">AI</div>
+              <div class="bubble">Hi! Let me check your order status. Could you please provide your order number?<span class="time">2:15 PM</span></div>
+            </div>
+            <div class="chat-msg left">
+              <div class="avatar cust">C</div>
+              <div class="bubble">ORD-78492<span class="time">2:16 PM</span></div>
+            </div>
+            <div class="chat-msg right">
+              <div class="avatar ai">AI</div>
+              <div class="bubble">Thanks! I can see your order is in processing. Due to high demand, there's a slight delay. Your new estimated ship date is July 8. Would you like me to: <br><br>1. Expedite shipping (free)<br>2. Apply a 10% delay discount<br>3. Connect with a support agent<span class="time">2:16 PM</span></div>
+            </div>
+            <div class="chat-msg left">
+              <div class="avatar cust">C</div>
+              <div class="bubble">I'd like to talk to a human agent please.<span class="time">2:17 PM</span></div>
+            </div>
+            <div class="chat-msg right">
+              <div class="avatar ai">AI</div>
+              <div class="bubble" style="background:rgba(245,158,11,0.10); border-bottom-right-radius:12px; border-bottom-left-radius:4px; border-left:2px solid #f59e0b;">&#128222; Transferring you to a senior agent with full context of your issue. Please hold...<span class="time">2:17 PM</span></div>
+            </div>
+            <div class="chat-msg left">
+              <div class="avatar support">A</div>
+              <div class="bubble" style="background:rgba(16,185,129,0.10);">Hi, I'm Alex, senior support agent. I see you're inquiring about order ORD-78492. I've applied free express shipping and a 15% courtesy discount. Does that work for you?<span class="time">2:18 PM</span></div>
+            </div>
+          </div>
         </div>
-      </div>
-
-      <div class="grid-2" style="margin-top:24px;">
-        <div class="feature-card">
-          <div class="icon">&#129302;</div>
-          <h3>AI Handles Tier-1</h3>
-          <p>Common queries, password resets, order status &amp; FAQ are resolved instantly by the LLM-powered chatbot without human intervention.</p>
-          <span class="tag">&#9989; 70-80% automation rate</span>
-        </div>
-        <div class="feature-card">
-          <div class="icon">&#128222;</div>
-          <h3>Smart Escalation</h3>
-          <p>When the AI detects complexity or customer frustration, it transfers context-rich transcript + summary to the best-suited human agent.</p>
-          <span class="tag">&#128200; Context preserved</span>
+        <!-- Flow -->
+        <div>
+          <div class="chat-header">&#9889; Smart Escalation Flow</div>
+          <div style="background:rgba(0,0,0,0.12); border:1px solid rgba(14,165,233,0.05); border-radius:14px; padding:20px; height:280px; display:flex; flex-direction:column; justify-content:center;">
+            <div class="flow-row">
+              <div class="flow-node orange glow">Customer Message</div>
+              <span class="flow-arr d1">&#8594;</span>
+              <div class="flow-node primary">AI Chatbot</div>
+            </div>
+            <div class="flow-row mt-16">
+              <div style="display:flex; flex-direction:column; align-items:center;">
+                <div class="flow-node green" style="min-width:100px;">Resolved &#10003;</div>
+                <div style="font-size:10px; margin-top:4px; color:rgba(255,255,255,0.12);">~75% of queries</div>
+              </div>
+              <div style="display:flex; align-items:center; gap:4px;">
+                <span class="flow-arr d2">&#8596;</span>
+                <span style="font-size:10px; color:rgba(255,255,255,0.08);">or</span>
+                <span class="flow-arr d3">&#8596;</span>
+              </div>
+              <div style="display:flex; flex-direction:column; align-items:center;">
+                <div class="flow-node orange">Escalate + Context</div>
+                <div style="font-size:10px; margin-top:4px; color:rgba(255,255,255,0.12);">~25% need human</div>
+              </div>
+            </div>
+            <div class="flow-row mt-16">
+              <div style="display:flex; flex-wrap:wrap; gap:6px; justify-content:center;">
+                <span style="font-size:10px; background:rgba(255,255,255,0.02); border:1px solid rgba(255,255,255,0.04); border-radius:4px; padding:3px 8px; color:rgba(255,255,255,0.15);">Full Transcript</span>
+                <span style="font-size:10px; background:rgba(255,255,255,0.02); border:1px solid rgba(255,255,255,0.04); border-radius:4px; padding:3px 8px; color:rgba(255,255,255,0.15);">Sentiment Score</span>
+                <span style="font-size:10px; background:rgba(255,255,255,0.02); border:1px solid rgba(255,255,255,0.04); border-radius:4px; padding:3px 8px; color:rgba(255,255,255,0.15);">Suggested Response</span>
+              </div>
+            </div>
+            <div class="flow-row mt-12">
+              <div class="flow-node primary glow" style="min-width:130px;">Human Agent</div>
+              <span class="flow-arr d4">&#8594;</span>
+              <div class="flow-node green">Resolved &#10003;</div>
+            </div>
+            <div style="text-align:center; margin-top:12px;">
+              <span style="font-size:10px; color:rgba(255,255,255,0.12);">&#128200; Agent sees full context &mdash; no need to repeat</span>
+            </div>
+          </div>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- SLIDE 5: Use Case 3 - IDP -->
+  <!-- ===== SLIDE 5: Use Case 3 - Intelligent Document Processing ===== -->
   <div class="slide" data-index="4">
     <div class="slide-card">
       <span class="badge">Use Case 03</span>
       <h2>Intelligent Document <span class="highlight">Processing (IDP)</span></h2>
       <p class="subtitle">Extract, classify, and validate data from documents using AI + RAG</p>
-      <div class="grid-2" style="margin-top:28px;">
+
+      <div class="mt-20">
+        <div class="chat-header" style="margin-bottom:12px;">&#128196; Document Processing Pipeline</div>
+        <div class="doc-pipeline">
+          <div class="doc-step pulse">
+            <div class="icon">&#128196;</div>
+            <div class="label">Upload</div>
+          </div>
+          <span class="doc-arrow">&#8594;</span>
+          <div class="doc-step pulse">
+            <div class="icon">&#128269;</div>
+            <div class="label">Scan &amp; OCR</div>
+          </div>
+          <span class="doc-arrow">&#8594;</span>
+          <div class="doc-step pulse">
+            <div class="icon">&#129302;</div>
+            <div class="label">AI Extract</div>
+          </div>
+          <span class="doc-arrow">&#8594;</span>
+          <div class="doc-step pulse">
+            <div class="icon">&#128270;</div>
+            <div class="label">RAG Validate</div>
+          </div>
+          <span class="doc-arrow">&#8594;</span>
+          <div class="doc-step pulse">
+            <div class="icon">&#9989;</div>
+            <div class="label">Output</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2 mt-20">
         <div class="feature-card">
-          <div class="icon">&#128196;</div>
+          <div class="icon">&#128203;</div>
           <h3>Document Understanding</h3>
           <p>AI reads invoices, forms, contracts, and handwritten notes. RAG cross-references extracted data against business rules.</p>
-          <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:12px;">
-            <span class="tag">&#128203; Invoices</span>
-            <span class="tag">&#128220; Forms</span>
-            <span class="tag">&#128214; Contracts</span>
+          <div style="display:flex; gap:4px; flex-wrap:wrap; margin-top:8px;">
+            <span class="tag">Invoices</span>
+            <span class="tag">Claim Forms</span>
+            <span class="tag">KYC Docs</span>
+            <span class="tag">Contracts</span>
           </div>
         </div>
         <div class="feature-card">
           <div class="icon">&#9889;</div>
           <h3>Automated Workflow</h3>
           <p>Validated data auto-populates CRM/ERP systems. Exceptions flagged for human review with AI-suggested corrections.</p>
-          <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:12px;">
-            <span class="tag">&#128200; 90%+ accuracy</span>
-            <span class="tag">&#128176; 5x faster processing</span>
+          <div class="mt-16">
+            <div class="stat" style="padding:12px 0; border:none; background:transparent; display:flex; gap:20px; justify-content:center;">
+              <div><div class="num" style="font-size:22px;">90%+</div><div class="desc" style="font-size:11px;">Accuracy</div></div>
+              <div><div class="num" style="font-size:22px;">5x</div><div class="desc" style="font-size:11px;">Faster Processing</div></div>
+              <div><div class="num" style="font-size:22px;">~80%</div><div class="desc" style="font-size:11px;">Cost Reduction</div></div>
+            </div>
           </div>
         </div>
       </div>
-      <div style="margin-top:20px; background:rgba(0,0,0,0.15); border:1px solid rgba(99,102,241,0.06); border-radius:12px; padding:16px; text-align:center;">
-        <p style="font-size:13px; color:#94a3b8;">Example: A BPO handling insurance claims uses RAG to pull policy details &amp; historical claims, while AI extracts data from claim forms &mdash; reducing processing from 15 min to under 2 min.</p>
+
+      <div class="mt-16" style="background:rgba(0,0,0,0.10); border:1px solid rgba(245,158,11,0.04); border-radius:10px; padding:14px; text-align:center;">
+        <p style="font-size:12px; color:#94a3b8;">Example: Insurance claim processing &mdash; AI extracts data from claim forms, RAG pulls policy details &amp; historical claims. Processing time: <strong style="color:#34d399;">15 min &rarr; 2 min</strong></p>
       </div>
     </div>
   </div>
 
-  <!-- SLIDE 6: Use Case 4 -->
+  <!-- ===== SLIDE 6: Use Case 4 - QA & Sentiment ===== -->
   <div class="slide" data-index="5">
     <div class="slide-card">
       <span class="badge">Use Case 04</span>
       <h2>AI-Powered Quality <span class="highlight">Assurance &amp; Sentiment</span></h2>
       <p class="subtitle">Real-time monitoring, coaching, and predictive insights</p>
-      <div class="stat-grid" style="grid-template-columns: repeat(3,1fr);">
-        <div class="stat">
-          <div class="num">100%</div>
-          <div class="desc">Calls &amp; chats analyzed by AI</div>
+
+      <div class="dash-grid mt-20">
+        <div class="dash-card">
+          <div class="label"><span class="live-dot"></span> Live Sentiment</div>
+          <div class="value good">74%</div>
+          <div class="meter"><div class="fill green" style="width:74%;"></div></div>
+          <div style="font-size:11px; color:rgba(255,255,255,0.15); margin-top:4px;">Positive &uarr; 12% this week</div>
         </div>
-        <div class="stat">
-          <div class="num">Real-time</div>
-          <div class="desc">Sentiment &amp; compliance alerts</div>
+        <div class="dash-card">
+          <div class="label"><span class="live-dot"></span> Compliance Score</div>
+          <div class="value mid">96%</div>
+          <div class="meter"><div class="fill yellow" style="width:96%;"></div></div>
+          <div style="font-size:11px; color:rgba(255,255,255,0.15); margin-top:4px;">3 violations flagged today</div>
         </div>
-        <div class="stat">
-          <div class="num">~50%</div>
-          <div class="desc">Fewer escalations</div>
+        <div class="dash-card">
+          <div class="label"><span class="live-dot"></span> CSAT Prediction</div>
+          <div class="value" style="color:#38bdf8;">4.2</div>
+          <div class="meter"><div class="fill sky" style="width:84%;"></div></div>
+          <div style="font-size:11px; color:rgba(255,255,255,0.15); margin-top:4px;">Target: 4.5 &mdash; On track</div>
         </div>
       </div>
-      <div class="grid-3" style="margin-top:20px;">
-        <div class="feature-card" style="padding:20px;">
-          <div class="icon" style="width:36px;height:36px;font-size:18px;">&#128488;</div>
-          <h3 style="font-size:15px;">Sentiment Analysis</h3>
-          <p style="font-size:13px;">Detect frustration, anger or confusion in real-time and alert supervisors.</p>
+
+      <div class="grid-3 mt-20">
+        <div class="feature-card" style="padding:16px;">
+          <div class="icon" style="width:32px;height:32px;font-size:16px;">&#128488;</div>
+          <h3 style="font-size:14px;">Sentiment Analysis</h3>
+          <p style="font-size:12px;">Detect frustration, anger or confusion in real-time and alert supervisors instantly.</p>
         </div>
-        <div class="feature-card" style="padding:20px;">
-          <div class="icon" style="width:36px;height:36px;font-size:18px;">&#128200;</div>
-          <h3 style="font-size:15px;">Compliance Monitoring</h3>
-          <p style="font-size:13px;">Ensure agents follow scripts &amp; regulatory guidelines automatically.</p>
+        <div class="feature-card" style="padding:16px;">
+          <div class="icon" style="width:32px;height:32px;font-size:16px;">&#128200;</div>
+          <h3 style="font-size:14px;">Compliance Monitoring</h3>
+          <p style="font-size:12px;">Ensure agents follow scripts &amp; regulatory guidelines automatically with alerts.</p>
         </div>
-        <div class="feature-card" style="padding:20px;">
-          <div class="icon" style="width:36px;height:36px;font-size:18px;">&#127891;</div>
-          <h3 style="font-size:15px;">Agent Coaching</h3>
-          <p style="font-size:13px;">AI generates personalized improvement tips based on interaction history.</p>
+        <div class="feature-card" style="padding:16px;">
+          <div class="icon" style="width:32px;height:32px;font-size:16px;">&#127891;</div>
+          <h3 style="font-size:14px;">Agent Coaching</h3>
+          <p style="font-size:12px;">AI generates personalized improvement tips based on interaction history.</p>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- SLIDE 7: Architecture -->
+  <!-- ===== SLIDE 7: Architecture ===== -->
   <div class="slide" data-index="6">
     <div class="slide-card" style="text-align:center;">
       <span class="badge">Architecture</span>
       <h2>End-to-End <span class="highlight">AI Architecture</span></h2>
       <p class="subtitle subtitle-center">A unified platform powering all use cases</p>
 
-      <div style="margin-top:32px;">
-        <!-- Layer 1: Channels -->
-        <div class="arch-row"><div class="label">Channels</div></div>
+      <div style="margin-top:24px;">
+        <div class="arch-row"><div class="label">&#8593; Channels &#8593;</div></div>
         <div class="arch-row">
           <div class="arch-box cust">Web Chat</div>
           <div class="arch-box cust">WhatsApp</div>
@@ -516,19 +828,17 @@
           <div class="arch-box cust">Email</div>
           <div class="arch-box cust">Messenger</div>
         </div>
-        <div class="arch-row" style="margin-top:4px;"><span style="color:rgba(255,255,255,0.15); font-size:16px;">&#8595;</span></div>
+        <div class="arch-row" style="margin-top:2px;"><span style="color:rgba(255,255,255,0.06); font-size:14px;">&#8595;</span></div>
 
-        <!-- Layer 2: AI Engine -->
         <div class="arch-row"><div class="label">AI Engine</div></div>
         <div class="arch-row">
           <div class="arch-box ai">LLM (GPT / Claude / Llama)</div>
           <div class="arch-box ai">RAG Pipeline</div>
-          <div class="arch-box ai">Vector DB (Pinecone / Weaviate)</div>
+          <div class="arch-box ai">Vector DB</div>
           <div class="arch-box ai">Embeddings</div>
         </div>
-        <div class="arch-row" style="margin-top:4px;"><span style="color:rgba(255,255,255,0.15); font-size:16px;">&#8595;</span></div>
+        <div class="arch-row" style="margin-top:2px;"><span style="color:rgba(255,255,255,0.06); font-size:14px;">&#8595;</span></div>
 
-        <!-- Layer 3: Data -->
         <div class="arch-row"><div class="label">Knowledge Layer</div></div>
         <div class="arch-row">
           <div class="arch-box data">SOPs &amp; Manuals</div>
@@ -536,85 +846,80 @@
           <div class="arch-box data">Product KB</div>
           <div class="arch-box data">CRM / ERP</div>
         </div>
-        <div class="arch-row" style="margin-top:4px;"><span style="color:rgba(255,255,255,0.15); font-size:16px;">&#8595;</span></div>
+        <div class="arch-row" style="margin-top:2px;"><span style="color:rgba(255,255,255,0.06); font-size:14px;">&#8595;</span></div>
 
-        <!-- Layer 4: Users -->
         <div class="arch-row"><div class="label">Users</div></div>
         <div class="arch-row">
           <div class="arch-box cust">End Customers</div>
           <div class="arch-box emp">BPO Agents</div>
-          <div class="arch-box emp">Quality Analysts</div>
+          <div class="arch-box emp">QA Analysts</div>
           <div class="arch-box emp">Operations</div>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- SLIDE 8: Benefits -->
+  <!-- ===== SLIDE 8: Benefits ===== -->
   <div class="slide" data-index="7">
     <div class="slide-card">
       <span class="badge">Impact</span>
       <h2>Business <span class="highlight">Benefits &amp; ROI</span></h2>
       <p class="subtitle">What your BPO gains by adopting AI</p>
-      <div class="stat-grid">
+      <div class="stat-grid mt-20">
         <div class="stat">
           <div class="num">70-80%</div>
-          <div class="desc">Tier-1 queries automated<br><span style="font-size:12px; color:rgba(255,255,255,0.2);">Reduce human workload</span></div>
+          <div class="desc">Tier-1 queries automated<br><span style="font-size:11px; color:rgba(255,255,255,0.12);">Reduce human workload</span></div>
         </div>
         <div class="stat">
           <div class="num">~50%</div>
-          <div class="desc">Faster response times<br><span style="font-size:12px; color:rgba(255,255,255,0.2);">Improve CSAT scores</span></div>
+          <div class="desc">Faster response times<br><span style="font-size:11px; color:rgba(255,255,255,0.12);">Improve CSAT scores</span></div>
         </div>
         <div class="stat">
           <div class="num">30-40%</div>
-          <div class="desc">Cost savings<br><span style="font-size:12px; color:rgba(255,255,255,0.2);">Higher margin per ticket</span></div>
+          <div class="desc">Cost savings<br><span style="font-size:11px; color:rgba(255,255,255,0.12);">Higher margin per ticket</span></div>
         </div>
       </div>
-      <div style="margin-top:24px; display:grid; grid-template-columns:1fr 1fr; gap:16px;">
-        <div class="feature-card" style="padding:20px;">
-          <h3 style="font-size:15px;">&#128640; Faster Onboarding</h3>
-          <p style="font-size:13px;">New agents become productive in days instead of weeks with AI-assisted knowledge retrieval.</p>
+      <div class="grid-2 mt-20">
+        <div class="feature-card" style="padding:16px;">
+          <h3 style="font-size:14px;">&#128640; Faster Onboarding</h3>
+          <p style="font-size:12px;">New agents become productive in days instead of weeks with AI-assisted knowledge retrieval.</p>
         </div>
-        <div class="feature-card" style="padding:20px;">
-          <h3 style="font-size:15px;">&#128175; Scalability</h3>
-          <p style="font-size:13px;">Handle 10x volume during peak seasons without proportional headcount increase.</p>
+        <div class="feature-card" style="padding:16px;">
+          <h3 style="font-size:14px;">&#128175; Scalability</h3>
+          <p style="font-size:12px;">Handle 10x volume during peak seasons without proportional headcount increase.</p>
         </div>
-        <div class="feature-card" style="padding:20px;">
-          <h3 style="font-size:15px;">&#127919; Consistent Quality</h3>
-          <p style="font-size:13px;">Every response follows best practices &amp; compliance, reducing errors and rework.</p>
+        <div class="feature-card" style="padding:16px;">
+          <h3 style="font-size:14px;">&#127919; Consistent Quality</h3>
+          <p style="font-size:12px;">Every response follows best practices &amp; compliance, reducing errors and rework.</p>
         </div>
-        <div class="feature-card" style="padding:20px;">
-          <h3 style="font-size:15px;">&#128202; Data-Driven Insights</h3>
-          <p style="font-size:13px;">Identify trends, bottlenecks &amp; improvement areas from aggregated AI interaction data.</p>
+        <div class="feature-card" style="padding:16px;">
+          <h3 style="font-size:14px;">&#128202; Data-Driven Insights</h3>
+          <p style="font-size:12px;">Identify trends, bottlenecks &amp; improvement areas from aggregated AI interaction data.</p>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- SLIDE 9: Thank You -->
+  <!-- ===== SLIDE 9: Thank You ===== -->
   <div class="slide" data-index="8">
     <div class="slide-card" style="text-align:center;">
-      <div class="logo-badge" style="margin:0 auto 32px;">
+      <div class="logo-badge" style="margin:0 auto 28px;">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a10 10 0 0 1 10 10c0 2.4-.8 4.6-2.2 6.4l1.4 1.4A12 12 0 0 0 12 0z"/><path d="M12 22a10 10 0 0 1-10-10c0-2.4.8-4.6 2.2-6.4L2.8 4.2A12 12 0 0 0 12 24z"/><circle cx="12" cy="12" r="3"/></svg>
-        AI-Powered BPO
+        Sarvexa.ai
       </div>
-      <h1 style="font-size:52px;">Thank You</h1>
-      <p class="subtitle subtitle-center" style="max-width:600px;">
+      <h1 style="font-size:48px;">Thank You</h1>
+      <p class="subtitle subtitle-center" style="max-width:560px;">
         Ready to transform your BPO operations with AI?<br>
         Let's build the future of customer experience together.
       </p>
-      <div style="margin-top:16px;">
-        <p style="font-size:14px; color:#6366f1;">Let's discuss a pilot program tailored to your needs</p>
+      <div style="margin-top:12px;">
+        <p style="font-size:13px; color:#38bdf8;">We bring enterprise AI to your BPO</p>
       </div>
       <div class="contact-row">
-        <div class="contact-item">
-          <span style="color:#6366f1;">&#9993;</span> your@email.com
-        </div>
-        <div class="contact-item">
-          <span style="color:#6366f1;">&#9742;</span> +1 (555) 000-0000
-        </div>
+        <div class="contact-item"><span style="color:#38bdf8;">&#9993;</span> hello@sarvexaai.com</div>
+        <div class="contact-item"><span style="color:#38bdf8;">&#127760;</span> https://sarvexaai.com</div>
       </div>
-      <div style="margin-top:40px;">
+      <div style="margin-top:36px;">
         <span class="badge" style="font-size:10px;">&#8592; Press Esc to exit fullscreen</span>
       </div>
     </div>
@@ -638,7 +943,6 @@
     let currentSlide = 0;
     let isTransitioning = false;
 
-    // Create dots
     for (let i = 0; i < totalSlides; i++) {
       const dot = document.createElement('div');
       dot.className = 'dot' + (i === 0 ? ' active' : '');
@@ -654,7 +958,7 @@
       slides[index].classList.add('active');
       currentSlide = index;
       updateUI();
-      setTimeout(() => { isTransitioning = false; }, 600);
+      setTimeout(() => { isTransitioning = false; }, 550);
     }
 
     function updateUI() {
@@ -669,29 +973,23 @@
     function next() { goTo(currentSlide + 1); }
     function prev() { goTo(currentSlide - 1); }
 
-    // Keyboard
     document.addEventListener('keydown', function(e) {
       if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === ' ') {
-        e.preventDefault();
-        next();
+        e.preventDefault(); next();
       } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
-        e.preventDefault();
-        prev();
-      } else if (e.key === 'Home') {
-        e.preventDefault(); goTo(0);
-      } else if (e.key === 'End') {
-        e.preventDefault(); goTo(totalSlides - 1);
-      } else if (e.key === 'Enter' && e.target === document.body) {
-        // Enter key support
+        e.preventDefault(); prev();
+      } else if (e.key === 'Home') { e.preventDefault(); goTo(0); }
+      else if (e.key === 'End') { e.preventDefault(); goTo(totalSlides - 1); }
+      else if (e.key === 'f' || e.key === 'F') {
+        if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {});
+        else document.exitFullscreen().catch(() => {});
       }
     });
 
-    // Mouse-wheel
     document.addEventListener('wheel', function(e) {
-      if (e.deltaY > 0) { next(); } else { prev(); }
+      if (e.deltaY > 0) next(); else prev();
     }, { passive: true });
 
-    // Touch
     let touchStartX = 0;
     document.addEventListener('touchstart', function(e) {
       touchStartX = e.changedTouches[0].screenX;
@@ -703,7 +1001,6 @@
       }
     }, { passive: true });
 
-    // Click on left/right halves
     document.addEventListener('click', function(e) {
       const rect = document.body.getBoundingClientRect();
       const x = e.clientX;
@@ -711,18 +1008,6 @@
       else if (x > rect.width * 0.65) next();
     });
 
-    // Full-screen
-    document.addEventListener('keydown', function(e) {
-      if (e.key === 'f' || e.key === 'F') {
-        if (!document.fullscreenElement) {
-          document.documentElement.requestFullscreen().catch(() => {});
-        } else {
-          document.exitFullscreen().catch(() => {});
-        }
-      }
-    });
-
-    // initial
     updateUI();
   })();
 </script>
