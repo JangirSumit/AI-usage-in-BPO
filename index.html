@@ -51,7 +51,7 @@
     .slide {
       position: absolute; inset: 0;
       display: flex; flex-direction: column; align-items: center; justify-content: center;
-      padding: 40px 60px;
+      padding: 32px 48px;
       opacity: 0; pointer-events: none; transition: opacity 0.5s ease, transform 0.5s ease;
       transform: scale(0.96);
     }
@@ -59,7 +59,7 @@
 
     /* ---- Card base ---- */
     .slide-card {
-      max-width: 1200px; width: 100%;
+      max-width: 1400px; width: 100%;
       background: rgba(10,14,23,0.85);
       backdrop-filter: blur(24px);
       -webkit-backdrop-filter: blur(24px);
@@ -125,17 +125,17 @@
       border-radius: 100px; padding: 5px 14px; margin-bottom: 16px;
     }
     h1 {
-      font-size: 48px; font-weight: 800; line-height: 1.15; letter-spacing: -1.5px;
+      font-size: 72px; font-weight: 800; line-height: 1.08; letter-spacing: -2px;
       background: linear-gradient(135deg, #fff 30%, #7dd3fc);
       -webkit-background-clip: text; -webkit-text-fill-color: transparent;
       background-clip: text;
     }
     h2 {
-      font-size: 30px; font-weight: 700; line-height: 1.2; letter-spacing: -0.5px;
+      font-size: 48px; font-weight: 700; line-height: 1.12; letter-spacing: -1px;
       background: linear-gradient(135deg, #fff 30%, #7dd3fc);
       -webkit-background-clip: text; -webkit-text-fill-color: transparent;
       background-clip: text;
-      margin-bottom: 8px;
+      margin-bottom: 14px;
     }
     h2 .highlight { background: linear-gradient(135deg, #0ea5e9, #10b981); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
     .subtitle { font-size: 15px; color: #94a3b8; line-height: 1.5; margin-top: 8px; }
@@ -187,10 +187,12 @@
     .chat-window::-webkit-scrollbar-thumb { background: rgba(14,165,233,0.2); border-radius: 2px; }
     .chat-msg {
       display: flex; gap: 8px; align-items: flex-start;
-      max-width: 85%;
-      animation: msgIn 0.4s ease forwards;
-      opacity: 0;
+      max-width: 85%; opacity: 0;
     }
+    .chat-msg.reveal {
+      animation: msgIn 0.4s ease forwards;
+    }
+    .chat-hidden { display: none !important; }
     .chat-msg.right { flex-direction: row-reverse; align-self: flex-end; }
     .chat-msg .avatar {
       width: 28px; height: 28px; border-radius: 50%;
@@ -226,19 +228,14 @@
       0% { opacity: 0; transform: translateY(8px) scale(0.97); }
       100% { opacity: 1; transform: translateY(0) scale(1); }
     }
-    .chat-msg:nth-child(1) { animation-delay: 0.2s; }
-    .chat-msg:nth-child(2) { animation-delay: 0.8s; }
-    .chat-msg:nth-child(3) { animation-delay: 1.4s; }
-    .chat-msg:nth-child(4) { animation-delay: 2.0s; }
-    .chat-msg:nth-child(5) { animation-delay: 2.6s; }
-    .chat-msg:nth-child(6) { animation-delay: 3.2s; }
-    .chat-msg:nth-child(7) { animation-delay: 3.8s; }
-    .chat-msg:nth-child(8) { animation-delay: 4.4s; }
     .chat-window .typing {
       display: flex; gap: 4px; align-items: center; padding: 8px 14px;
       background: rgba(14,165,233,0.03); border-radius: 12px;
       align-self: flex-start; max-width: 70px;
-      animation: msgIn 0.4s ease 0.5s forwards; opacity: 0;
+      opacity: 0;
+    }
+    .chat-window .typing.reveal {
+      animation: msgIn 0.3s ease forwards;
     }
     .chat-window .typing span {
       width: 6px; height: 6px; border-radius: 50%;
@@ -418,7 +415,7 @@
 
     /* ---- Title ---- */
     .title-slide { text-align: center; }
-    .title-slide h1 { font-size: 54px; }
+    .title-slide h1 { font-size: 84px; }
     .title-slide .subtitle { font-size: 18px; }
     .logo-badge {
       display: inline-flex; align-items: center; gap: 8px;
@@ -437,20 +434,79 @@
     .slide-card::-webkit-scrollbar-thumb { background: rgba(14,165,233,0.2); border-radius: 2px; }
 
     /* ---- Responsive ---- */
+    @media (min-width: 1800px) {
+      .slide-card { max-width: 1600px; padding: 52px 64px; }
+      h1 { font-size: 84px; }
+      h2 { font-size: 54px; }
+      .title-slide h1 { font-size: 96px; }
+      .subtitle { font-size: 20px; }
+      .badge { font-size: 13px; padding: 7px 18px; }
+      .feature-card h3 { font-size: 20px; }
+      .feature-card p { font-size: 15px; }
+      .chat-window { height: 340px; }
+      .chat-msg .bubble { font-size: 15px; }
+      .flow-node { font-size: 14px; padding: 14px 24px; }
+      .stat .num { font-size: 40px; }
+      .dash-card .value { font-size: 32px; }
+      .arch-box { font-size: 13px; padding: 12px 22px; }
+    }
+    @media (max-width: 1200px) {
+      .slide { padding: 30px 36px; }
+      .slide-card { padding: 32px 36px; }
+    }
+    @media (max-width: 1024px) {
+      .slide { padding: 24px 28px; }
+      .slide-card { padding: 28px 28px; }
+      .grid-2 { grid-template-columns: 1fr; }
+      .grid-3 { grid-template-columns: 1fr 1fr; }
+      .chat-window { height: 240px; }
+    }
     @media (max-width: 900px) {
       .slide { padding: 20px 16px; }
       .slide-card { padding: 24px 18px; border-radius: 16px; }
       .grid-2, .grid-3, .dash-grid { grid-template-columns: 1fr; }
-      h1 { font-size: 28px; }
-      .title-slide h1 { font-size: 32px; }
-      h2 { font-size: 22px; }
+      h1 { font-size: 36px; letter-spacing: -1px; }
+      .title-slide h1 { font-size: 44px; }
+      h2 { font-size: 30px; }
+      .badge { font-size: 10px; padding: 4px 10px; }
+      .subtitle { font-size: 14px; }
       .chat-window { height: 200px; }
       .slide-dots { display: none; }
       .nav-hint { display: none; }
       .stat-grid { grid-template-columns: 1fr; }
+      .dashboard-grid { grid-template-columns: 1fr; }
       .flow-node { padding: 8px 12px; font-size: 11px; min-width: 60px; }
       .doc-step { padding: 8px 10px; }
       .doc-step .icon { font-size: 18px; }
+      .arch-box { padding: 8px 12px; font-size: 10px; }
+      .stat { padding: 16px; }
+      .stat .num { font-size: 28px; }
+      .footer-brand { font-size: 11px; bottom: 20px; }
+      .slide-counter { bottom: 20px; right: 20px; font-size: 11px; }
+    }
+    @media (max-width: 480px) {
+      .slide { padding: 14px 10px; }
+      .slide-card { padding: 18px 14px; border-radius: 12px; }
+      h1 { font-size: 28px; }
+      .title-slide h1 { font-size: 32px; }
+      h2 { font-size: 22px; letter-spacing: 0; }
+      .subtitle { font-size: 13px; }
+      .chat-window { height: 180px; padding: 12px; }
+      .chat-msg .bubble { font-size: 12px; padding: 8px 10px; }
+      .feature-card { padding: 16px; }
+      .feature-card h3 { font-size: 14px; }
+      .feature-card p { font-size: 12px; }
+      .dash-card { padding: 12px; }
+      .dash-card .value { font-size: 22px; }
+      .doc-pipeline { gap: 4px; }
+      .doc-step { padding: 6px 8px; min-width: 50px; }
+      .doc-step .icon { font-size: 16px; }
+      .doc-step .label { font-size: 9px; }
+      .doc-arrow { font-size: 14px; }
+      .arch-row { gap: 6px; }
+      .arch-box { padding: 6px 10px; font-size: 9px; }
+      .contact-row { gap: 16px; }
+      .contact-item { font-size: 12px; }
     }
   </style>
 </head>
@@ -501,7 +557,7 @@
     <div class="slide-card">
       <span class="badge">Overview</span>
       <h2>What We'll Explore</h2>
-      <p class="subtitle">4 AI-powered use cases that transform BPO operations</p>
+      <p class="subtitle">4 AI-powered use cases + enterprise privacy framework that transform BPO operations</p>
       <div class="grid-2 mt-24">
         <div class="feature-card">
           <div class="icon">&#129302;</div>
@@ -859,8 +915,68 @@
     </div>
   </div>
 
-  <!-- ===== SLIDE 8: Benefits ===== -->
+  <!-- ===== SLIDE 8: Privacy & Security ===== -->
   <div class="slide" data-index="7">
+    <div class="slide-card">
+      <span class="badge">Security</span>
+      <h2>Enterprise-Grade <span class="highlight">Privacy &amp; Security</span></h2>
+      <p class="subtitle">Your data never leaves your control. Private LLMs deployed in your infrastructure.</p>
+
+      <div class="grid-2 mt-20">
+        <div>
+          <div class="chat-header">&#128274; Private LLM Deployment</div>
+          <div style="background:rgba(0,0,0,0.12); border:1px solid rgba(14,165,233,0.05); border-radius:14px; padding:20px;">
+            <div class="flow-row" style="gap:10px;">
+              <div class="flow-node primary glow" style="min-width:130px;">Your Company VPC</div>
+              <span class="flow-arr d1">&#8594;</span>
+              <div class="flow-node green" style="min-width:120px;">Private LLM</div>
+            </div>
+            <div class="flow-row mt-16" style="gap:8px;">
+              <div class="flow-node cyan">Your Data</div>
+              <span class="flow-arr d2">&#8596;</span>
+              <div class="flow-node purple">RAG Pipeline</div>
+              <span class="flow-arr d3">&#8596;</span>
+              <div class="flow-node orange">Vector DB</div>
+            </div>
+            <div style="display:flex; justify-content:center; gap:8px; margin-top:16px; flex-wrap:wrap;">
+              <span style="font-size:10px; background:rgba(255,255,255,0.02); border:1px solid rgba(255,255,255,0.04); border-radius:4px; padding:3px 10px; color:rgba(255,255,255,0.20);">&#128274; No data leaves VPC</span>
+              <span style="font-size:10px; background:rgba(255,255,255,0.02); border:1px solid rgba(255,255,255,0.04); border-radius:4px; padding:3px 10px; color:rgba(255,255,255,0.20);">&#128477; No training on your data</span>
+              <span style="font-size:10px; background:rgba(255,255,255,0.02); border:1px solid rgba(255,255,255,0.04); border-radius:4px; padding:3px 10px; color:rgba(255,255,255,0.20);">&#128272; End-to-end encryption</span>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="chat-header">&#128737; Key Privacy Guarantees</div>
+          <div style="display:flex; flex-direction:column; gap:12px;">
+            <div class="feature-card" style="padding:16px; display:flex; gap:12px; align-items:start; flex-direction:row;">
+              <span style="font-size:20px; flex-shrink:0;">&#128274;</span>
+              <div>
+                <h3 style="font-size:14px; margin-bottom:2px;">Private LLM (No ChatGPT)</h3>
+                <p style="font-size:12px;">Your own private LLM deployed in your infrastructure. Zero data shared with third-party APIs. Complete data sovereignty.</p>
+              </div>
+            </div>
+            <div class="feature-card" style="padding:16px; display:flex; gap:12px; align-items:start; flex-direction:row;">
+              <span style="font-size:20px; flex-shrink:0;">&#128477;</span>
+              <div>
+                <h3 style="font-size:14px; margin-bottom:2px;">Your Data, Your Control</h3>
+                <p style="font-size:12px;">Customer data never used for model training. All vectors, embeddings &amp; knowledge stay within your infrastructure.</p>
+              </div>
+            </div>
+            <div class="feature-card" style="padding:16px; display:flex; gap:12px; align-items:start; flex-direction:row;">
+              <span style="font-size:20px; flex-shrink:0;">&#128272;</span>
+              <div>
+                <h3 style="font-size:14px; margin-bottom:2px;">Compliance Ready</h3>
+                <p style="font-size:12px;">GDPR, SOC 2, HIPAA-ready architecture. Role-based access, audit logs, encryption at rest &amp; in transit.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== SLIDE 9: Benefits ===== -->
+  <div class="slide" data-index="8">
     <div class="slide-card">
       <span class="badge">Impact</span>
       <h2>Business <span class="highlight">Benefits &amp; ROI</span></h2>
@@ -900,14 +1016,14 @@
     </div>
   </div>
 
-  <!-- ===== SLIDE 9: Thank You ===== -->
-  <div class="slide" data-index="8">
+  <!-- ===== SLIDE 10: Thank You ===== -->
+  <div class="slide" data-index="9">
     <div class="slide-card" style="text-align:center;">
       <div class="logo-badge" style="margin:0 auto 28px;">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a10 10 0 0 1 10 10c0 2.4-.8 4.6-2.2 6.4l1.4 1.4A12 12 0 0 0 12 0z"/><path d="M12 22a10 10 0 0 1-10-10c0-2.4.8-4.6 2.2-6.4L2.8 4.2A12 12 0 0 0 12 24z"/><circle cx="12" cy="12" r="3"/></svg>
         Sarvexa.ai
       </div>
-      <h1 style="font-size:48px;">Thank You</h1>
+      <h1 style="font-size:80px;">Thank You</h1>
       <p class="subtitle subtitle-center" style="max-width:560px;">
         Ready to transform your BPO operations with AI?<br>
         Let's build the future of customer experience together.
@@ -958,7 +1074,53 @@
       slides[index].classList.add('active');
       currentSlide = index;
       updateUI();
+      animateChat(slides[index]);
       setTimeout(() => { isTransitioning = false; }, 550);
+    }
+
+    function animateChat(slide) {
+      const chatWindow = slide.querySelector('.chat-window');
+      if (!chatWindow) return;
+      const children = chatWindow.children;
+      const items = Array.from(children).filter(el => el.matches('.chat-msg, .typing'));
+      if (items.length === 0) return;
+      items.forEach(el => {
+        el.classList.remove('reveal');
+        el.classList.add('chat-hidden');
+      });
+      let idx = 0;
+      function scrollBottom() {
+        chatWindow.scrollTop = chatWindow.scrollHeight;
+      }
+      function showNext() {
+        if (idx >= items.length) return;
+        const el = items[idx];
+        el.classList.remove('chat-hidden');
+        if (el.classList.contains('typing')) {
+          el.classList.add('reveal');
+          scrollBottom();
+          const typingDuration = 800 + Math.random() * 600;
+          idx++;
+          const nextMsgIdx = idx;
+          setTimeout(() => {
+            el.classList.add('chat-hidden');
+            if (nextMsgIdx < items.length) {
+              const nextEl = items[nextMsgIdx];
+              nextEl.classList.remove('chat-hidden');
+              nextEl.classList.add('reveal');
+              scrollBottom();
+              idx = nextMsgIdx + 1;
+              setTimeout(showNext, 700 + Math.random() * 300);
+            }
+          }, typingDuration);
+        } else {
+          el.classList.add('reveal');
+          scrollBottom();
+          idx++;
+          setTimeout(showNext, 700 + Math.random() * 400);
+        }
+      }
+      setTimeout(showNext, 300);
     }
 
     function updateUI() {
@@ -987,6 +1149,13 @@
     });
 
     document.addEventListener('wheel', function(e) {
+      const scrollEl = e.target.closest('.chat-window, .slide-card');
+      if (scrollEl) {
+        const maxScroll = scrollEl.scrollHeight - scrollEl.clientHeight;
+        const atTop = scrollEl.scrollTop <= 0;
+        const atBottom = scrollEl.scrollTop >= maxScroll - 1;
+        if ((e.deltaY < 0 && !atTop) || (e.deltaY > 0 && !atBottom)) return;
+      }
       if (e.deltaY > 0) next(); else prev();
     }, { passive: true });
 
@@ -1002,6 +1171,7 @@
     }, { passive: true });
 
     document.addEventListener('click', function(e) {
+      if (e.target.closest('.chat-window') || e.target.closest('.feature-card, .dash-card')) return;
       const rect = document.body.getBoundingClientRect();
       const x = e.clientX;
       if (x < rect.width * 0.35) prev();
@@ -1009,6 +1179,7 @@
     });
 
     updateUI();
+    setTimeout(() => animateChat(slides[0]), 400);
   })();
 </script>
 </body>
